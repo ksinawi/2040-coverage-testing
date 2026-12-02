@@ -1,0 +1,39 @@
+{
+  "name": "coverage-2048",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Jest tests and coverage for the core logic of Gabriele Cirulli's 2048",
+  "scripts": {
+    "test": "jest",
+    "coverage": "jest --coverage",
+    "mutation": "stryker run",
+    "ci": "jest --coverage && stryker run"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "collectCoverageFrom": [
+      "src/**/*.js"
+    ],
+    "coverageReporters": [
+      "text",
+      "html",
+      "lcov"
+    ],
+    "coverageThreshold": {
+      "global": {
+        "statements": 100,
+        "branches": 95,
+        "functions": 100,
+        "lines": 100
+      }
+    }
+  },
+  "devDependencies": {
+    "@stryker-mutator/core": "^8.7.1",
+    "@stryker-mutator/jest-runner": "^8.7.1",
+    "jest": "^29.7.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
